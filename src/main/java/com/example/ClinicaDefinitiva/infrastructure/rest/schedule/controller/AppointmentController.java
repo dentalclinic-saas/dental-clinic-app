@@ -67,7 +67,7 @@ public class AppointmentController {
    
     @GetMapping
     public ResponseEntity<Page<ReadAppointmentResponse>> findAll(
-            @PageableDefault(size = 20, sort = "appointmentDate") Pageable pageable,
+            @PageableDefault(size = 20, sort = "startDateTime") Pageable pageable,
             @AuthenticationPrincipal CustomUserDetails userDetails) {
 
         UserIdentityId requesterId = userDetails.getId();
@@ -83,7 +83,7 @@ public class AppointmentController {
     @GetMapping("/patient/{patientId}")
     public ResponseEntity<Page<ReadAppointmentResponse>> findByPatientId(
             @PathVariable Long patientId,
-            @PageableDefault(size = 20, sort = "appointmentDate") Pageable pageable,
+            @PageableDefault(size = 20, sort = "startDateTime") Pageable pageable,
             @AuthenticationPrincipal CustomUserDetails userDetails) {
 
         UserIdentityId requesterId = userDetails.getId();
@@ -105,7 +105,7 @@ public class AppointmentController {
     public ResponseEntity<Page<ReadAppointmentResponse>> findByDateRange(
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDateTime start,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDateTime end,
-            @PageableDefault(size = 20, sort = "appointmentDate") Pageable pageable,
+            @PageableDefault(size = 20, sort = "startDateTime") Pageable pageable,
             @AuthenticationPrincipal CustomUserDetails userDetails) {
 
         UserIdentityId requesterId = userDetails.getId();
@@ -127,7 +127,7 @@ public class AppointmentController {
     @GetMapping("/dentist/{dentistId}")
     public ResponseEntity<Page<ReadAppointmentResponse>> findByDentistId(
             @PathVariable Long dentistId,
-            @PageableDefault(size = 20, sort = "appointmentDate") Pageable pageable,
+            @PageableDefault(size = 20, sort = "startDateTime") Pageable pageable,
             @AuthenticationPrincipal CustomUserDetails userDetails) {
 
         UserIdentityId requesterId = userDetails.getId();
@@ -148,7 +148,7 @@ public class AppointmentController {
     @GetMapping("/service/{serviceId}")
     public ResponseEntity<Page<ReadAppointmentResponse>> findByServiceId(
             @PathVariable Long serviceId,
-            @PageableDefault(size = 20, sort = "appointmentDate") Pageable pageable,
+            @PageableDefault(size = 20, sort = "startDateTime") Pageable pageable,
             @AuthenticationPrincipal CustomUserDetails userDetails) {
 
         UserIdentityId requesterId = userDetails.getId();
@@ -169,7 +169,7 @@ public class AppointmentController {
     @GetMapping("/status/{status}")
     public ResponseEntity<Page<ReadAppointmentResponse>> findByStatus(
             @PathVariable AppointmentStatus status,
-            @PageableDefault(size = 20, sort = "appointmentDate") Pageable pageable,
+            @PageableDefault(size = 20, sort = "startDateTime") Pageable pageable,
             @AuthenticationPrincipal CustomUserDetails userDetails) {
 
         UserIdentityId requesterId = userDetails.getId();
@@ -193,7 +193,7 @@ public class AppointmentController {
             @PathVariable Long dentistId,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate start,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate end,
-            @PageableDefault(size = 20, sort = "appointmentDate") Pageable pageable,
+            @PageableDefault(size = 20, sort = "startDateTime") Pageable pageable,
             @AuthenticationPrincipal CustomUserDetails userDetails) {
 
         UserIdentityId requesterId = userDetails.getId();

@@ -95,16 +95,20 @@ public class DentistReadEntityMapper {
     private Person mapToPerson(PersonEmbeddable embeddable) {
     if (embeddable == null) return null;
 
+    Address address = null;
     String addressStr = embeddable.getAddress();
-     String[] parts = addressStr.split("\\|");
-   
-    Address address = Address.of(
-        parts[0].trim(),
-        parts[1].trim(),
-        parts[2].trim(),
-        parts[3].trim(),
-        parts[4].trim()
-    );
+    if (addressStr != null && addressStr.contains("|")) {
+        String[] parts = addressStr.split("\\|");
+        if (parts.length >= 5) {
+            address = Address.of(
+                parts[0].trim(),
+                parts[1].trim(),
+                parts[2].trim(),
+                parts[3].trim(),
+                parts[4].trim()
+            );
+        }
+    }
 
     PhoneNumber phoneNumber = PhoneNumber.of(embeddable.getPhoneNumber());
     DateOfBirth dateOfBirth = DateOfBirth.of(embeddable.getBirthDate());
@@ -112,15 +116,14 @@ public class DentistReadEntityMapper {
     BloodType bloodType = BloodType.fromLabel(embeddable.getBloodType());
     Document document = Document.of(embeddable.getDocumentNumber());
 
-    // --- CORRECCIÓN DEL NOMBRE COMPLETO ---
     String fullNameStr = embeddable.getFullName();
     String firstName, lastName;
-    int spaceIdx = fullNameStr.indexOf(' ');
+    int spaceIdx = fullNameStr != null ? fullNameStr.indexOf(' ') : -1;
     if (spaceIdx > 0) {
         firstName = fullNameStr.substring(0, spaceIdx);
         lastName = fullNameStr.substring(spaceIdx + 1);
     } else {
-        firstName = fullNameStr;
+        firstName = fullNameStr != null ? fullNameStr : "";
         lastName = "";
     }
     FullName fullName = FullName.of(firstName, lastName);

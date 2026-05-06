@@ -13,7 +13,10 @@ public class UserIdentityEntity {
     @Column(name = "id", updatable = false, nullable = false)
     private Long id;
 
-    @Column(name = "correo_electronico", nullable = false, unique = true, length = 255)
+    @Column(name = "tenant_id", nullable = false)
+    private Long tenantId;
+
+    @Column(name = "correo_electronico", nullable = false, length = 255)
     private String email;
 
     @Column(name = "contrasena_hash", nullable = false, length = 255)
@@ -45,6 +48,9 @@ public class UserIdentityEntity {
     private long version;
 
     public UserIdentityEntity() {}
+
+    public Long getTenantId()        { return tenantId; }
+    public void setTenantId(Long tenantId) { this.tenantId = tenantId; }
 
     public Long getId()              { return id; }
     public String getEmail()         { return email; }

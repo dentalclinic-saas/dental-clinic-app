@@ -8,18 +8,26 @@ import org.springframework.stereotype.Component;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
+
+import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.userdetails.UserDetails;
 
 @Component
 public class JwtProvider {
 private final String secretKey = "claveSecretaMuySeguraParaClinicaDefinitiva2024JWT";
 
-    // Reemplaza el método generateToken existente
-public String generateToken(String email) {
+    public String generateToken(String email, Collection<? extends GrantedAuthority> authorities) {
+    List<String> roles = authorities.stream()
+            .map(GrantedAuthority::getAuthority)
+            .collect(Collectors.toList());
     return Jwts.builder()
             .setSubject(email)
-            .claim("roles", List.of("ROLE_USER"))
+            .claim("roles", roles.isEmpty() ? List.of("ROLE_USER") : roles)
             .setIssuedAt(new Date())
             .setExpiration(Date.from(Instant.now().plus(Duration.ofHours(2))))
             .signWith(SignatureAlgorithm.HS256, secretKey)

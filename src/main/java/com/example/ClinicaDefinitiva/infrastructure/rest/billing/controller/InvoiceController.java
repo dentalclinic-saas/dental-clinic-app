@@ -66,7 +66,7 @@ public class InvoiceController {
 
     @GetMapping
     public ResponseEntity<Page<PageInvoiceResponse>> findAll(
-            @PageableDefault(size = 20, sort = "updatedAt,desc") Pageable pageable,
+            @PageableDefault(size = 20, sort = "updatedAt", direction = org.springframework.data.domain.Sort.Direction.DESC) Pageable pageable,
             @AuthenticationPrincipal CustomUserDetails userDetails) {
 
         Page<PageInvoiceDto> invoices = useCase.findAll(
