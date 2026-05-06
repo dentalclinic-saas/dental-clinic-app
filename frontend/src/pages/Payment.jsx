@@ -99,7 +99,7 @@ export default function PaymentPage({ onComplete }) {
               </button>
 
               <p style={{ fontSize: '11px', color: '#9ca3af', textAlign: 'center', marginTop: '8px' }}>
-                🔒 Pago seguro encriptado. Usa 4242 4242 4242 4242 para demo.
+                🔒 Pago seguro encriptado.
               </p>
             </div>
           </form>

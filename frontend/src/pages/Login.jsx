@@ -72,7 +72,7 @@ export default function Login() {
               type="email"
               value={formData.email}
               onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-              placeholder="admin@dentaldemo.com"
+              placeholder="tu@email.com"
               required
               style={{
                 width: '100%',

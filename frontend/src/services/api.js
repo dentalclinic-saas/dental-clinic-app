@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const API_BASE_URL = 'http://localhost:8080/api/v1'
+const API_BASE_URL = '/api/v1'
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -13,12 +13,11 @@ api.interceptors.request.use((config) => {
   const token = localStorage.getItem('token')
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
+    const tenantId = localStorage.getItem('auth_clinic_id')
+    if (tenantId && tenantId !== 'null' && tenantId !== '') {
+      config.headers['X-Tenant-ID'] = tenantId
+    }
   }
-  
-  const hostname = window.location.hostname
-  const tenantId = hostname !== 'localhost' ? hostname.split('.')[0] : 'demo'
-  config.headers['X-Tenant-ID'] = tenantId
-  
   return config
 }, (error) => Promise.reject(error))
 
@@ -28,7 +27,7 @@ api.interceptors.response.use(
     if (error.response?.status === 401) {
       localStorage.removeItem('token')
       localStorage.removeItem('user')
-      window.location.href = '/login'
+      window.location.href = '/admin/login'
     }
     return Promise.reject(error)
   }

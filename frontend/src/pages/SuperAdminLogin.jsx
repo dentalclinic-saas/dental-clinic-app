@@ -38,7 +38,7 @@ export default function SuperAdminLogin() {
         <form onSubmit={handleLogin}>
           <div style={{ marginBottom: '16px' }}>
             <label style={{ display: 'block', marginBottom: '6px', fontWeight: '500', fontSize: '14px' }}>Email</label>
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="admin@platform.com" required style={{ width: '100%', padding: '12px', border: '1px solid #e2e8f0', borderRadius: '8px', fontSize: '14px', boxSizing: 'border-box' }} />
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="superadmin@tudominio.com" required style={{ width: '100%', padding: '12px', border: '1px solid #e2e8f0', borderRadius: '8px', fontSize: '14px', boxSizing: 'border-box' }} />
           </div>
           <div style={{ marginBottom: '24px' }}>
             <label style={{ display: 'block', marginBottom: '6px', fontWeight: '500', fontSize: '14px' }}>Contraseña</label>
@@ -49,16 +49,9 @@ export default function SuperAdminLogin() {
           </button>
         </form>
 
-        <div style={{ marginTop: '24px', padding: '16px', background: '#f1f5f9', borderRadius: '8px', fontSize: '12px', color: '#64748b' }}>
-          <p style={{ margin: '0 0 8px', fontWeight: '600' }}>Demo Credentials:</p>
-          <p style={{ margin: 0 }}>Email: admin@platform.com</p>
-          <p style={{ margin: 0 }}>Password: superadmin2024</p>
-          <button
-            onClick={() => { setEmail('admin@platform.com'); setPassword('superadmin2024') }}
-            style={{ marginTop: '12px', width: '100%', padding: '8px', background: '#e0e7ff', border: '1px solid #c7d2fe', borderRadius: '6px', fontSize: '12px', fontWeight: '600', color: '#4338ca', cursor: 'pointer' }}
-          >
-            ⚡ Autocompletar credenciales
-          </button>
+        <div style={{ marginTop: '24px', padding: '16px', background: '#fef3c7', borderRadius: '8px', fontSize: '12px', color: '#92400e' }}>
+          <p style={{ margin: 0, fontWeight: '600' }}>🔐 Acceso restringido</p>
+          <p style={{ margin: '8px 0 0' }}>Las credenciales se configuran en variables de entorno</p>
         </div>
       </div>
     </div>

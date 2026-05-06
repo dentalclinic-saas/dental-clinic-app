@@ -1,9 +1,8 @@
 import { useState, useRef, useCallback, useEffect } from 'react'
 import axios from 'axios'
+import API_URL from '../../config/api'
 import useEditorStore from './store'
 import templates from './templates'
-
-const API_URL = 'http://localhost:8080/api/v1'
 
 const ANIMATION_CSS = `
 @keyframes fadeUp { from { opacity:0; transform:translateY(30px) } to { opacity:1; transform:translateY(0) } }
@@ -76,8 +75,8 @@ export default function VisualEditor({ clinic }) {
   } = useEditorStore({
     onSave: async (data) => {
       const token = localStorage.getItem('token')
-      await axios.post(`${API_URL}/website-design`, data, {
-        headers: { Authorization: `Bearer ${token}`, 'X-Tenant-ID': 'demo' }
+      await axios.post(`${API_URL}/design`, data, {
+        headers: { Authorization: `Bearer ${token}` }
       })
     }
   })

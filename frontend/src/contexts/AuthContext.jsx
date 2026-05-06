@@ -1,19 +1,19 @@
 import { useState, useEffect, createContext, useContext } from 'react'
 import axios from 'axios'
+import API_URL from '../config/api'
 
-const API_URL = 'http://localhost:8080/api/v1'
-
-// Axios interceptor to attach JWT token to all requests
 axios.interceptors.request.use((config) => {
   const token = localStorage.getItem('token')
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
-    config.headers['X-Tenant-ID'] = 'demo'
+    const tenantId = localStorage.getItem('auth_clinic_id')
+    if (tenantId && tenantId !== 'null' && tenantId !== '') {
+      config.headers['X-Tenant-ID'] = tenantId
+    }
   }
   return config
 })
 
-// Axios interceptor to handle 401 responses
 axios.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -23,7 +23,7 @@ axios.interceptors.response.use(
       localStorage.removeItem('auth_clinic_id')
       localStorage.removeItem('auth_super_admin')
       localStorage.removeItem('auth_clinic_snapshot')
-      window.location.href = '/login'
+      window.location.href = '/admin/login'
     }
     return Promise.reject(error)
   }
@@ -58,42 +58,27 @@ export const AuthProvider = ({ children }) => {
       const response = await axios.post(`${API_URL}/auth/login`, { email, password })
       const jwtToken = response.data.token
 
-      // Store token
       localStorage.setItem('token', jwtToken)
       setToken(jwtToken)
 
-      // Fetch tenant config to get clinic info
-      const tenantRes = await axios.get(`http://localhost:8080/api/tenant/config`, {
-        headers: { Authorization: `Bearer ${jwtToken}`, 'X-Tenant-ID': 'demo' }
-      })
-
-      const tenantData = tenantRes.data
-
-      // Decode JWT to get roles
       const tokenPayload = JSON.parse(atob(jwtToken.split('.')[1]))
       const roles = tokenPayload.roles || []
-      const primaryRole = roles.find(r => r.startsWith('ROLE_'))?.replace('ROLE_', '') || 'USER'
+      const tenantId = tokenPayload.tenant_id
 
       const userData = {
-        id: tenantData.id,
-        email: email,
-        name: tenantData.name,
-        role: primaryRole,
-        roles: roles,
-        tenantSubdomain: tenantData.subdomain,
-        colors: tenantData.colors,
-        fontFamily: tenantData.fontFamily,
-        welcomeMessage: tenantData.welcomeMessage,
-        footerText: tenantData.footerText,
-        features: tenantData.features
+        id: tokenPayload.id,
+        email: tokenPayload.email,
+        name: tokenPayload.name,
+        tenant_id: tenantId,
+        roles: roles
       }
 
       setUser(userData)
-      setClinicId(tenantData.id)
+      setClinicId(tenantId)
       setIsSuperAdmin(false)
 
       localStorage.setItem('auth_user', JSON.stringify(userData))
-      localStorage.setItem('auth_clinic_id', String(tenantData.id))
+      localStorage.setItem('auth_clinic_id', String(tenantId))
       localStorage.setItem('auth_super_admin', 'false')
       localStorage.setItem('auth_clinic_snapshot', JSON.stringify(userData))
 
@@ -108,7 +93,14 @@ export const AuthProvider = ({ children }) => {
   }
 
   const loginAsSuperAdmin = (email, password) => {
-    if (email === 'admin@platform.com' && password === 'superadmin2024') {
+    const saEmail = import.meta.env.VITE_SUPERADMIN_EMAIL || ''
+    const saPassword = import.meta.env.VITE_SUPERADMIN_PASSWORD || ''
+
+    if (!saEmail || !saPassword) {
+      return { success: false, error: 'SuperAdmin no configurado' }
+    }
+
+    if (email === saEmail && password === saPassword) {
       const userData = {
         id: 'superadmin',
         email,
